@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareLoop - Checklist</title>
+  <link rel="stylesheet" href="../index.css" />
+</head>
+<body>
+  <div class="page">
+    <p class="greeting">Today's loop</p>
+    <p class="subtext">No guilt here, just gentle nudges.</p>
+
+    <div class="card">
+      <input type="text" id="new-item-title" placeholder="e.g. Drink water" />
+      <button onclick="addItem()">Add to checklist</button>
+    </div>
+
+    <div id="checklist-container"></div>
+
+    <div class="nav-bottom">
+      <a href="dashboard.html">Home</a>
+      <a href="checklist.html" class="active">Checklist</a>
+      <a href="#" onclick="logout()">Log out</a>
+    </div>
+  </div>
+  <script src="../index.js"></script>
+  <script>loadChecklist();</script>
+</body>
+</html>

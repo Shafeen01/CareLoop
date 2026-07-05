@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareLoop</title>
+  <link rel="stylesheet" href="../index.css" />
+</head>
+<body>
+  <div class="page">
+    <p class="greeting">Hello sunshine</p>
+    <p class="subtext">Welcome back, someone missed you.</p>
+    <div class="quote">"Small check-ins are just love, in tiny doses."</div>
+
+    <form id="login-form" onsubmit="handleLogin(event)">
+      <input type="email" id="login-email" placeholder="you@example.com" required />
+      <input type="password" id="login-password" placeholder="Password" required />
+      <p class="error-text" id="login-error"></p>
+      <button type="submit">Log in</button>
+      <p class="link" onclick="showSignup()">New here? Create an account</p>
+    </form>
+
+    <form id="signup-form" onsubmit="handleSignup(event)" style="display:none;">
+      <input type="text" id="signup-name" placeholder="Your name" required />
+      <input type="email" id="signup-email" placeholder="you@example.com" required />
+      <input type="password" id="signup-password" placeholder="Create a password" required />
+      <select id="signup-role">
+        <option value="parent">Parent</option>
+        <option value="student">Student</option>
+        <option value="roommate">Roommate</option>
+      </select>
+      <p class="error-text" id="signup-error"></p>
+      <button type="submit">Create account</button>
+      <p class="link" onclick="showLogin()">Already have an account? Log in</p>
+    </form>
+  </div>
+  <script src="../index.js"></script>
+</body>
+</html>

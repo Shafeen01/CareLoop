@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareLoop - Set up family</title>
+  <link rel="stylesheet" href="../index.css" />
+</head>
+<body>
+  <div class="page">
+    <p class="greeting">Almost there</p>
+    <p class="subtext">Create a family circle, or join one with a code.</p>
+
+    <div class="card">
+      <p style="font-weight:600; margin:0 0 8px;">Create a family</p>
+      <input type="text" id="family-name" placeholder="e.g. The Sharma Family" />
+      <p class="error-text" id="create-error"></p>
+      <button onclick="createFamily()">Create family</button>
+    </div>
+
+    <div class="card">
+      <p style="font-weight:600; margin:0 0 8px;">Join a family</p>
+      <input type="text" id="invite-code" placeholder="Enter invite code" />
+      <p class="error-text" id="join-error"></p>
+      <button class="secondary" onclick="joinFamily()">Join family</button>
+    </div>
+  </div>
+  <script src="../index.js"></script>
+</body>
+</html>
