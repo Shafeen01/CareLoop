@@ -26,7 +26,18 @@ app.post('/api/signup', (req, res) => {
   if (users.find(u => u.email === email)) {
     return res.status(400).json({ message: 'That email is already registered' });
   }
-  const user = { id: Date.now().toString(), name, email, password, role: role || 'other', familyId: null };
+  const user = {
+    id: Date.now().toString(),
+    name,
+    email,
+    password,
+    role: role || 'other',
+    familyId: null,
+    mood: null,
+    moodAt: null,
+    streak: 0,
+    lastCompletionDate: null,
+  };
   users.push(user);
   res.status(201).json({ user });
 });
@@ -67,6 +78,16 @@ app.get('/api/family/:userId', (req, res) => {
   res.status(200).json({ ...family, members });
 });
 
+// ---- MOOD CHECK-IN ----
+app.post('/api/mood', (req, res) => {
+  const { userId, emoji } = req.body;
+  const user = users.find(u => u.id === userId);
+  if (!user) return res.status(404).json({ message: 'User not found' });
+  user.mood = emoji;
+  user.moodAt = new Date().toISOString();
+  res.status(200).json({ mood: user.mood, moodAt: user.moodAt });
+});
+
 // ---- CHECKLIST ----
 app.get('/api/checklist/:familyId', (req, res) => {
   res.status(200).json(checklist.filter(c => c.familyId === req.params.familyId));
@@ -74,15 +95,47 @@ app.get('/api/checklist/:familyId', (req, res) => {
 
 app.post('/api/checklist', (req, res) => {
   const { title, familyId, assignedTo } = req.body;
-  const item = { id: Date.now().toString(), title, familyId, assignedTo, isDone: false };
+  const item = {
+    id: Date.now().toString(),
+    title,
+    familyId,
+    assignedTo,
+    isDone: false,
+    proof: null,
+    reactions: 0,
+  };
   checklist.push(item);
   res.status(201).json(item);
 });
 
 app.patch('/api/checklist/:id/done', (req, res) => {
+  const { proof } = req.body;
   const item = checklist.find(c => c.id === req.params.id);
   if (!item) return res.status(404).json({ message: 'Item not found' });
   item.isDone = true;
+  if (proof) item.proof = proof;
+
+  // simple daily streak: bump once per calendar day the assignee completes something
+  const assignee = users.find(u => u.id === item.assignedTo);
+  let streak = assignee?.streak || 0;
+  if (assignee) {
+    const today = new Date().toDateString();
+    const last = assignee.lastCompletionDate ? new Date(assignee.lastCompletionDate).toDateString() : null;
+    if (last !== today) {
+      const yesterday = new Date(Date.now() - 86400000).toDateString();
+      assignee.streak = last === yesterday ? assignee.streak + 1 : 1;
+      assignee.lastCompletionDate = new Date().toISOString();
+      streak = assignee.streak;
+    }
+  }
+
+  res.status(200).json({ ...item, streak });
+});
+
+app.post('/api/checklist/:id/react', (req, res) => {
+  const item = checklist.find(c => c.id === req.params.id);
+  if (!item) return res.status(404).json({ message: 'Item not found' });
+  item.reactions = (item.reactions || 0) + 1;
   res.status(200).json(item);
 });
 

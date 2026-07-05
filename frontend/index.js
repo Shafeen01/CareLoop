@@ -88,13 +88,6 @@ async function joinFamily() {
 }
 
 // ---- DASHBOARD PAGE ----
-const ROLE_EMOJI = {
-  parent: '👩‍👧',
-  student: '🎓',
-  roommate: '🏡',
-  other: '🌟'
-};
-
 async function loadDashboard() {
   const user = getUser();
   if (!user) return (window.location.href = 'index.html');
@@ -105,14 +98,9 @@ async function loadDashboard() {
       <p style="margin:0; font-size:15px; font-weight:600;">${family.name}</p>
       <p style="margin:4px 0 0; font-size:13px; color:#8A7A6D;">Invite code: <strong>${family.inviteCode}</strong></p>`;
     document.getElementById('members-list').innerHTML = family.members.map(m => `
-      <div class="card member-card">
-        <div class="avatar-circle">${m.name.charAt(0).toUpperCase()}</div>
-        <div>
-          <p style="margin:0; font-size:14px; font-weight:600;">${m.name}</p>
-          <p style="margin:0; font-size:12px; color:#8A7A6D; text-transform:capitalize;">
-            ${ROLE_EMOJI[m.role] || '🌟'} ${m.role}
-          </p>
-        </div>
+      <div class="card" style="display:flex; align-items:center; gap:10px;">
+        <div style="width:34px; height:34px; border-radius:50%; background:#FFF1DC; display:flex; align-items:center; justify-content:center; font-weight:600; color:#B5741A;">${m.name.charAt(0).toUpperCase()}</div>
+        <div><p style="margin:0; font-size:14px; font-weight:600;">${m.name}</p><p style="margin:0; font-size:12px; color:#8A7A6D; text-transform:capitalize;">${m.role}</p></div>
       </div>`).join('');
   } catch (err) {
     window.location.href = 'family-setup.html';
@@ -130,7 +118,29 @@ function randomQuote() {
   return NUDGE_QUOTES[Math.floor(Math.random() * NUDGE_QUOTES.length)];
 }
 
-
+async function loadChecklist() {
+  const user = getUser();
+  if (!user) return (window.location.href = 'index.html');
+  const family = await apiRequest(`/family/${user.id}`);
+  const items = await apiRequest(`/checklist/${family.id}`);
+  const container = document.getElementById('checklist-container');
+  if (items.length === 0) {
+    container.innerHTML = `<div class="card"><p style="margin:0; font-size:13px; color:#8A7A6D;">Nothing on the list yet, enjoy the quiet.</p></div>`;
+    return;
+  }
+  container.innerHTML = items.map(item => item.isDone ? `
+    <div class="card"><div style="display:flex; justify-content:space-between; align-items:center;">
+      <p style="margin:0; font-size:14px; font-weight:600; text-decoration:line-through; color:#8A7A6D;">${item.title}</p>
+      <span class="badge done">nicely done</span></div></div>` : `
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <p style="margin:0; font-size:14px; font-weight:600;">${item.title}</p>
+        <span class="badge">not yet</span>
+      </div>
+      <div class="quote">"${randomQuote()}"</div>
+      <button onclick="markDone('${item.id}')">Mark done</button>
+    </div>`).join('');
+}
 
 async function addItem() {
   const user = getUser();
