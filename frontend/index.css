@@ -147,3 +147,95 @@ button.secondary { background: #FFFFFF; color: #3A2E27; border: 1px solid #E5D6C
 }
 .nav-bottom a { text-decoration: none; color: #8A7A6D; font-size: 12px; }
 .nav-bottom a.active { color: #C97B3D; font-weight: 600; }
+.page-header {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.page-deco {
+  position: absolute;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.member-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+}
+
+.avatar-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 16px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #F6D9B0, #E89A72);
+  color: #6B3A22;
+}
+
+.role-emoji {
+  font-size: 13px;
+  margin-left: 4px;
+}
+
+.invite-card {
+  background: linear-gradient(135deg, #FFF7EC, #FFEFDC);
+  border: 1px solid #F0D9B8;
+  position: relative;
+  overflow: hidden;
+}
+
+.invite-card::after {
+  content: "💌";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 28px;
+  opacity: 0.5;
+}
+
+.checklist-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.checklist-input-row input { margin-bottom: 0; }
+
+.checklist-input-row button {
+  width: auto;
+  padding: 0 18px;
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+
+.empty-state .emoji {
+  font-size: 34px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.setup-card {
+  position: relative;
+}
+
+.setup-card .emoji-badge {
+  position: absolute;
+  top: -10px;
+  right: 14px;
+  font-size: 22px;
+  background: #FFF7EC;
+  border-radius: 50%;
+  padding: 6px;
+}
