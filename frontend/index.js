@@ -130,33 +130,7 @@ function randomQuote() {
   return NUDGE_QUOTES[Math.floor(Math.random() * NUDGE_QUOTES.length)];
 }
 
-async function loadChecklist() {
-  const user = getUser();
-  if (!user) return (window.location.href = 'index.html');
-  const family = await apiRequest(`/family/${user.id}`);
-  const items = await apiRequest(`/checklist/${family.id}`);
-  const container = document.getElementById('checklist-container');
-  if (items.length === 0) {
-    container.innerHTML = `
-      <div class="card empty-state">
-        <span class="emoji">🌿</span>
-        <p style="margin:0; font-size:13px; color:#8A7A6D;">Nothing on the list yet, enjoy the quiet.</p>
-      </div>`;
-    return;
-  }
-  container.innerHTML = items.map(item => item.isDone ? `
-    <div class="card"><div style="display:flex; justify-content:space-between; align-items:center;">
-      <p style="margin:0; font-size:14px; font-weight:600; text-decoration:line-through; color:#8A7A6D;">${item.title}</p>
-      <span class="badge done">✔ nicely done</span></div></div>` : `
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <p style="margin:0; font-size:14px; font-weight:600;">${item.title}</p>
-        <span class="badge">⏳ not yet</span>
-      </div>
-      <div class="quote">"${randomQuote()}"</div>
-      <button onclick="markDone('${item.id}')">Mark done ✔</button>
-    </div>`).join('');
-}
+
 
 async function addItem() {
   const user = getUser();
