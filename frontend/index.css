@@ -7,6 +7,68 @@ body {
   color: #3A2E27;
 }
 
+/* ---- Split screen layout (used on index.html only) ---- */
+.split-screen {
+  display: flex;
+  min-height: 100vh;
+}
+
+.split-left {
+  flex: 1;
+  position: relative;
+  background: linear-gradient(180deg, #F6D9B0 0%, #F0B98A 45%, #E89A72 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.split-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: #FDF6ED;
+}
+
+.brand-mark {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 52px;
+  color: #3A2E27;
+  margin: 0;
+  z-index: 2;
+}
+
+.brand-tagline {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #6B4A36;
+  margin: 6px 0 1.5rem;
+  z-index: 2;
+}
+
+.brand-sub {
+  font-size: 15px;
+  color: #6B4A36;
+  text-align: center;
+  z-index: 2;
+}
+
+.deco-icon {
+  position: absolute;
+  opacity: 0.6;
+}
+
+@media (max-width: 800px) {
+  .split-screen { flex-direction: column; }
+  .split-left { min-height: 240px; padding: 1.5rem; }
+}
+
+/* ---- Existing app styles below ---- */
 .page { max-width: 420px; margin: 0 auto; padding: 2rem 1.25rem; min-height: 100vh; }
 .greeting { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
 .subtext { font-size: 14px; color: #8A7A6D; margin: 0 0 1.5rem; }
@@ -27,32 +89,54 @@ body {
   border-radius: 12px;
   padding: 12px 14px;
   margin-bottom: 1rem;
+  text-align: center;
+}
+
+.form-wrap { width: 100%; max-width: 360px; }
+
+.input-icon {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.input-icon span {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  color: #B79C82;
 }
 
 input, select {
   width: 100%;
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: 12px 12px 12px 40px;
+  border-radius: 12px;
   border: 1px solid #E5D6C3;
-  margin-bottom: 12px;
   font-size: 14px;
   background: #FFFDF9;
 }
 
+.page input, .page select {
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
 button {
   width: 100%;
-  padding: 11px;
-  border-radius: 10px;
+  padding: 13px;
+  border-radius: 12px;
   border: none;
-  background: #E8A458;
+  background: #D9724F;
   color: #ffffff;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+  margin-top: 6px;
 }
 
 button.secondary { background: #FFFFFF; color: #3A2E27; border: 1px solid #E5D6C3; }
-.link { text-align: center; font-size: 13px; color: #C97B3D; margin-top: 12px; cursor: pointer; }
+.link { text-align: center; font-size: 13px; color: #C97B3D; margin-top: 14px; cursor: pointer; }
 .badge { font-size: 11px; padding: 3px 10px; border-radius: 20px; background: #FFF1DC; color: #B5741A; }
 .badge.done { background: #E7F3E4; color: #4C7A3D; }
 .error-text { color: #C0503B; font-size: 13px; margin: -6px 0 12px; }
