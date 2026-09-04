@@ -17,27 +17,43 @@ The idea behind CareLoop came from wanting to make it easier for family members 
 - Share daily mood check-ins
 - React to completed tasks
 
-## Tech used
+## Tech Used
 
-**Frontend**
+### Frontend
+
 - HTML
 - CSS
 - JavaScript
 
-**Backend**
+### Backend
+
 - Node.js
 - Express.js
 - REST APIs
 
-## How it works
+## How It Works
 
-The frontend provides the interface where users can create accounts, join their family, manage tasks and interact with the different features.
+The frontend provides the interface where users can create accounts, join their family, manage tasks, and interact with the different features.
 
 The backend is built using Node.js and Express.js and handles the application logic and API requests.
 
 At the moment, the project uses in-memory data storage, so the data is reset when the server restarts.
 
-## Running it locally
+## Screenshots
+
+### Homepage
+
+![CareLoop Homepage](frontend/screenshots/Homepage.png)
+
+### Login Page
+
+![CareLoop Login Page](frontend/screenshots/Loginpage.png)
+
+### Tasks
+
+![CareLoop Tasks](frontend/screenshots/Tasks.png)
+
+## Running It Locally
 
 Clone the repository:
 
